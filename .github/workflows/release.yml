@@ -159,7 +159,7 @@ jobs:
           service_account: ${{ secrets.GCP_DOCKER_PUSH_SERVICE_ACCOUNT }}
 
       - name: Set up gcloud
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@v3
 
       - name: Build and push image
         uses: ./.github/actions/docker-build-push
@@ -196,10 +196,10 @@ jobs:
           service_account: ${{ secrets.GCP_GKE_DEPLOY_SERVICE_ACCOUNT }}
 
       - name: Set up gcloud
-        uses: google-github-actions/setup-gcloud@v2
+        uses: google-github-actions/setup-gcloud@v3
 
       - name: Get GKE credentials
-        uses: google-github-actions/get-gke-credentials@v2
+        uses: google-github-actions/get-gke-credentials@v3
         with:
           cluster_name: agentic-infra-prod
           location: ${{ env.GCP_REGION }}
